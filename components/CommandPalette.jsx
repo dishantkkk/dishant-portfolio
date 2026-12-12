@@ -10,12 +10,13 @@ export default function CommandPalette({ open, setOpen }) {
   const [q, setQ] = useState(""), [i, setI] = useState(0);
   const input = useRef(null);
   const items = useMemo(() => [
-    ...["about", "experience", "projects", "skills", "writing", "contact"].map((s) => ({ g: "Go to", l: s[0].toUpperCase() + s.slice(1), run: () => router.push(`/#${s}`) })),
+    ...["about", "experience", "projects", "skills", "videos", "writing", "contact"].map((s) => ({ g: "Go to", l: s[0].toUpperCase() + s.slice(1), run: () => router.push(`/#${s}`) })),
     ...projects.map((p) => ({ g: "Project", l: p.title, run: () => router.push(`/projects/${p.slug}`) })),
     ...posts.map((p) => ({ g: "Writing", l: p.title, run: () => router.push(`/blog/${p.slug}`) })),
     { g: "Links", l: "Resume", run: () => router.push("/resume") },
   { g: "Links", l: "GitHub", run: () => window.open(site.github, "_blank") },
     { g: "Links", l: "LinkedIn", run: () => window.open(site.linkedin, "_blank") },
+    { g: "Links", l: "YouTube: Tech Behind It", run: () => window.open(site.youtube, "_blank") },
     { g: "Links", l: "Send an email", run: () => (window.location.href = `mailto:${site.email}`) },
   ], [router]);
   const list = items.filter((x) => x.l.toLowerCase().includes(q.toLowerCase()) || x.g.toLowerCase().includes(q.toLowerCase())).slice(0, 9);

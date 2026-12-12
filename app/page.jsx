@@ -6,7 +6,7 @@ import Timeline from "@/components/Timeline";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import ContactForm from "@/components/ContactForm";
 import { Arrow, External } from "@/components/Icons";
-import { site, stats, skills, certs, education, posts, moreRepos } from "@/lib/data";
+import { site, stats, skills, certs, education, posts, moreRepos, videos } from "@/lib/data";
 
 export default function Home() {
   const marquee = skills.flatMap((s) => s.items);
@@ -31,7 +31,7 @@ export default function Home() {
           <Reveal delay={0.1} className="space-y-5 text-muted">
             <p>I’m a backend engineer from Ghaziabad, now working in Bengaluru. I started with Java in 2018, trained as a full stack developer, and have worked in production since 2021 across Cognizant, Brillio and JPMorganChase.</p>
             <p>My day to day is designing APIs and services, moving messages through Kafka, and getting everything running on Kubernetes with reliable pipelines. I’ve led a cloud migration, load tested services under real traffic, and built two internal products end to end on my own.</p>
-            <p>Outside work I’m building Tech Behind, a faceless YouTube channel that explains how technology works.</p>
+            <p>Lately I’ve been building AI agents that take repetitive engineering work off people’s plates. Outside work I run <a className="text-accent underline" href={site.youtube} target="_blank" rel="noreferrer">Tech Behind It</a>, a YouTube channel where I explain the tech behind everyday apps like UPI and Instagram, in a fun and simple way.</p>
           </Reveal>
           <Reveal delay={0.2} className="card p-6 sm:p-8">
             <h3 className="font-bold">Education</h3>
@@ -74,6 +74,34 @@ export default function Home() {
               <div className="mt-4 flex flex-wrap gap-2">{g.items.map((s) => <span key={s} className="chip">{s}</span>)}</div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section id="videos" className="section">
+        <Reveal><h2 className="h2">Tech Behind It</h2><p className="sub">My YouTube channel, where I explain the tech behind the apps you use every day, as a backend engineer would.</p></Reveal>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {videos.map((v, i) => (
+            <Reveal key={v.id} delay={i * 0.08}>
+              <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className="card glow-card group block h-full overflow-hidden transition hover:border-accent">
+                <div className="relative aspect-video overflow-hidden">
+                  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <span className="absolute inset-0 grid place-items-center"><span className="grid h-14 w-14 place-items-center rounded-full bg-red-600/90 text-white shadow-lg transition group-hover:scale-110"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span></span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold leading-snug">{v.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{v.note}</p>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+          <Reveal delay={0.1}>
+            <a href={site.youtube} target="_blank" rel="noreferrer" className="card glow-card flex h-full min-h-[220px] flex-col items-center justify-center gap-3 p-8 text-center transition hover:border-accent">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-red-600 text-white"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+              <h3 className="text-lg font-bold">New video every week</h3>
+              <p className="text-sm text-muted">UPI, Instagram, the internet and more, explained with fun animations.</p>
+              <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">Visit the channel <Arrow /></span>
+            </a>
+          </Reveal>
         </div>
       </section>
 

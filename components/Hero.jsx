@@ -4,7 +4,7 @@ import NetworkCanvas from "./NetworkCanvas";
 import Terminal from "./Terminal";
 import Typed from "./Typed";
 import Magnetic from "./Magnetic";
-import { Github, Linkedin, Mail, Download } from "./Icons";
+import { Github, Linkedin, Mail, Download, Youtube } from "./Icons";
 import { site, roles } from "@/lib/data";
 
 const word = (t, d) => (
@@ -26,14 +26,14 @@ export default function Hero() {
             {word("Dishant", 0.2)}<br />{word("Kushwaha", 0.5)}
           </h1>
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }} className="mt-6 text-lg text-muted sm:text-2xl">Software Engineer at JPMorganChase. I build <Typed words={roles} />.</motion.p>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }} className="mt-4 max-w-xl text-muted">Five years of shipping Java and Spring Boot services, Kafka pipelines and Kubernetes deployments, from first line of code to production on AWS.</motion.p>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }} className="mt-4 max-w-xl text-muted">Five years of shipping Java and Spring Boot services, Kafka pipelines and Kubernetes deployments, from first line of code to production on AWS. Now also building AI agents that do the boring work.</motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5 }} className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic><a href="#projects" className="btn btn-p">See my work</a></Magnetic>
             <Magnetic><a href="#contact" className="btn">Get in touch</a></Magnetic>
             {site.hasResume && <Magnetic><a href={site.resume} className="btn"><Download /> Resume</a></Magnetic>}
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7 }} className="mt-8 flex gap-3 text-muted">
-            {[[site.github, Github, "GitHub"], [site.linkedin, Linkedin, "LinkedIn"], [`mailto:${site.email}`, Mail, "Email"]].map(([h, I, l]) => (
+            {[[site.github, Github, "GitHub"], [site.linkedin, Linkedin, "LinkedIn"], [site.youtube, Youtube, "YouTube"], [`mailto:${site.email}`, Mail, "Email"]].map(([h, I, l]) => (
               <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={l} className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/70 transition hover:-translate-y-1 hover:border-accent hover:text-accent"><I /></a>
             ))}
           </motion.div>

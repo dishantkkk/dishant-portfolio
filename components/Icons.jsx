@@ -11,3 +11,4 @@ export const Search = (p) => <svg {...P} width={16} height={16} {...p}><circle c
 export const Menu = (p) => <svg {...P} {...p}><path d="M3 6h18M3 12h18M3 18h18" /></svg>;
 export const Close = (p) => <svg {...P} {...p}><path d="M18 6 6 18M6 6l12 12" /></svg>;
 export const External = (p) => <svg {...P} width={14} height={14} {...p}><path d="M7 17 17 7M8 7h9v9" /></svg>;
+export const Youtube = (p) => <svg {...P} {...p}><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3z" fill="currentColor" /></svg>;

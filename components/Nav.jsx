@@ -6,7 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 import CommandPalette from "./CommandPalette";
 import { Menu, Close, Search } from "./Icons";
 
-const links = ["about", "experience", "projects", "skills", "writing", "contact"];
+const links = ["about", "experience", "projects", "skills", "videos", "writing", "contact"];
 
 export default function Nav() {
   const [open, setOpen] = useState(false), [pal, setPal] = useState(false), [active, setActive] = useState(""), [solid, setSolid] = useState(false);
