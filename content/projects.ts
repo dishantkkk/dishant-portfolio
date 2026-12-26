@@ -1,0 +1,188 @@
+export type Layer = { boxes: { name: string; note?: string }[]; link?: string };
+export type CaseStudy = {
+  problem: string; solution: string;
+  layers: Layer[]; supporting?: string[];
+  decisions: { title: string; why: string; cost: string }[];
+  improve: string[];
+  status: string;
+};
+export type Project = {
+  slug: string; title: string; year: string; summary: string; highlights: string[]; stack: string[];
+  repos: { label: string; url: string }[];
+  /** Featured projects get a case study. The rest live in the archive. */
+  study?: CaseStudy; note?: string;
+};
+
+const gh = (label: string, repo: string) => ({ label, url: `https://github.com/dishantkkk/${repo}` });
+
+export const projects: Project[] = [
+  {
+    slug: "task-management", title: "Task Management System", year: "2025",
+    summary: "A task manager whose overdue tasks close themselves, exactly once, however many copies of the service are running.",
+    highlights: [
+      "JWT login, email verification, password reset and a role-based admin panel.",
+      "A scheduler that closes overdue tasks under a per-task Redis lock, and logs every attempt.",
+      "Tasks can also arrive as Avro events on a Kafka topic.",
+      "A Jenkins pipeline that tests, waits for the SonarQube quality gate, builds the image and deploys to Kubernetes.",
+      "Prometheus metrics, and JSON logs through Logstash and Elasticsearch into Grafana.",
+    ],
+    stack: ["Java 21", "Spring Boot 3.5", "Kafka", "Avro", "Redis", "ShedLock", "MySQL", "React", "Jenkins", "Kubernetes"],
+    repos: [gh("Backend source", "task-management-backend"), gh("UI source", "task-management-ui")],
+    study: {
+      status: "Working, and runs locally on Minikube. There is no public demo.",
+      problem: "Closing overdue tasks on a timer is easy with one instance. Run two and both wake up at the same moment, find the same overdue task and both try to close it.",
+      solution: "Every instance runs the schedule, but each task has its own lock in Redis. Whoever gets the lock closes the task. Everyone else logs that they were beaten to it and moves on.",
+      layers: [
+        { boxes: [{ name: "React UI", note: "Tailwind, served by nginx" }], link: "REST with a JWT" },
+        { boxes: [{ name: "Task backend", note: "Spring Boot 3.5" }, { name: "Scheduler", note: "same app, on a cron" }], link: "JPA, locks and events" },
+        { boxes: [{ name: "MySQL", note: "tasks, users, scheduler log" }, { name: "Redis", note: "one lock per task" }, { name: "Kafka", note: "Avro task events" }] },
+      ],
+      supporting: ["Jenkins and SonarQube", "Prometheus and Grafana", "Logstash and Elasticsearch"],
+      decisions: [
+        { title: "Lock each task, not the whole job", why: "Several instances can share a backlog, and one stuck task doesn't hold up the others.", cost: "One Redis round trip per task instead of one per run." },
+        { title: "Write down every attempt", why: "Each try is saved with the host name, the times and the result, so \"why didn't this close?\" has an answer in a table.", cost: "The log table grows with every run and needs a clean-up policy." },
+        { title: "Avro for Kafka events", why: "The schema is a contract. A producer can't quietly change the shape of an event.", cost: "A schema registry to run, for what is still a small system." },
+        { title: "Let the quality gate stop the pipeline", why: "If SonarQube says no, nothing gets built or deployed.", cost: "Slower builds, and the occasional argument with a linter." },
+      ],
+      improve: [
+        "Remove the debugging code that lists every Redis key on each lock attempt. KEYS * blocks Redis while it scans, which is the opposite of what a lock store needs.",
+        "Fetch overdue tasks in pages rather than all at once.",
+        "Make the Kafka consumer idempotent, so a redelivered event can't create the same task twice.",
+        "Send events that can't be processed to a dead-letter topic. Today they are logged and skipped.",
+      ],
+    },
+  },
+  {
+    slug: "microservices-ecommerce", title: "Microservices E-commerce", year: "2023",
+    summary: "Placing an order across five services, and what happens when one of them stops answering.",
+    highlights: [
+      "Product, order, inventory and notification services behind a Spring Cloud Gateway.",
+      "The order service checks stock through OpenFeign, wrapped in a Resilience4j circuit breaker.",
+      "Order events go to the notification service over RabbitMQ.",
+      "Keycloak issues the tokens, and the order service passes them along to inventory.",
+      "Central config, secrets in HashiCorp Vault and tracing with Zipkin.",
+    ],
+    stack: ["Java 17", "Spring Boot 3.1", "Spring Cloud", "Resilience4j", "Keycloak", "MongoDB", "MySQL", "RabbitMQ", "Vault", "Zipkin"],
+    repos: [gh("Services source", "microservices-ecommerce"), gh("Config source", "config-server")],
+    study: {
+      status: "A learning project. The notification service prints the email instead of sending it.",
+      problem: "I wanted to use the distributed-systems patterns together rather than read about them one at a time. Placing an order needs most of them.",
+      solution: "The gateway checks the token and routes the request. The order service asks inventory about stock through a circuit breaker, saves the order, then publishes an event so nobody waits for the notification.",
+      layers: [
+        { boxes: [{ name: "Client", note: "token from Keycloak" }], link: "HTTPS with a JWT" },
+        { boxes: [{ name: "API gateway", note: "checks the token" }], link: "routes found through Eureka" },
+        { boxes: [{ name: "Product service", note: "MongoDB" }, { name: "Order service", note: "MySQL" }], link: "order calls inventory: OpenFeign and circuit breaker" },
+        { boxes: [{ name: "Inventory service", note: "MySQL" }], link: "order publishes an event: RabbitMQ" },
+        { boxes: [{ name: "Notification service", note: "consumes order events" }] },
+      ],
+      supporting: ["Eureka", "Config server", "Vault", "Zipkin"],
+      decisions: [
+        { title: "Synchronous stock check, asynchronous notification", why: "You need to know about stock before saying yes. Nobody needs the email before the page loads.", cost: "Orders now depend on inventory being up, hence the circuit breaker." },
+        { title: "Fail closed when inventory is down", why: "The fallback treats unknown stock as no stock. Refusing an order beats selling something that isn't there.", cost: "The customer reads \"out of stock\" when the truth is \"we can't check\"." },
+        { title: "Forward the caller's token between services", why: "Inventory can authorise the real user, not just trust the order service.", cost: "The token has to survive a thread change inside the circuit breaker, which took its own executor." },
+      ],
+      improve: [
+        "Use the outbox pattern. Saving the order and publishing the event are two separate steps, so a crash in between loses the notification.",
+        "Reserve stock instead of only checking it. Two orders can both see the last item, which is the exact problem in the playground on the home page.",
+        "Check all items in one call. Right now each line item is its own request.",
+        "Return a proper 503 when inventory is unreachable, not \"out of stock\".",
+      ],
+    },
+  },
+  {
+    slug: "saas-crm-billing", title: "SaaS CRM and Billing Platform", year: "2025",
+    summary: "The foundation of a multi-service SaaS backend: gateway, auth, users, discovery and config. The CRM and billing parts are still ahead.",
+    highlights: [
+      "A gateway that rejects requests without a valid JWT before they reach a service.",
+      "Separate auth and user services, each with its own database.",
+      "Services find each other through Eureka and read settings from a Git-backed config server.",
+      "Next on the roadmap: customers and leads, invoicing, billing and an AI assistant.",
+    ],
+    stack: ["Java 21", "Spring Boot 3.4", "Spring Cloud Gateway", "Eureka", "Spring Cloud Config", "MySQL"],
+    repos: [gh("Gateway source", "gateway-service"), gh("Auth source", "auth-service"), gh("User source", "user-service"), gh("Discovery source", "discovery-service"), gh("Config source", "config-service")],
+    study: {
+      status: "In progress. The platform services exist. CRM, invoicing, billing and the AI assistant are not built yet.",
+      problem: "A CRM with billing touches logins, customers, money and settings. I wanted those boundaries in place before writing features that blur them.",
+      solution: "Five small Spring Boot services. The gateway is the only way in, checks each token and routes by path. Behind it, auth and users own their data and don't share tables.",
+      layers: [
+        { boxes: [{ name: "Client" }], link: "HTTPS" },
+        { boxes: [{ name: "Gateway", note: "JWT filter, runs first" }], link: "/auth and /users" },
+        { boxes: [{ name: "Auth service", note: "register, login, issue JWT" }, { name: "User service", note: "profiles" }], link: "JPA" },
+        { boxes: [{ name: "authdb", note: "MySQL" }, { name: "userdb", note: "MySQL" }] },
+      ],
+      supporting: ["Eureka discovery", "Config server backed by Git"],
+      decisions: [
+        { title: "Check tokens at the gateway", why: "Bad requests stop at the door, and there is one place to get the check right.", cost: "Services trust the network behind the gateway, so that network has to be closed." },
+        { title: "One database per service", why: "Auth can change its schema without asking anyone.", cost: "No joins across services. Anything that needs both has to ask twice." },
+        { title: "Config in its own Git repository", why: "Every settings change is reviewed and versioned like code.", cost: "One more service that has to be up before the others start." },
+      ],
+      improve: [
+        "Read the signing key from one shared secret in both the auth service and the gateway.",
+        "Sign tokens with an RSA key pair, so the gateway can verify them without being able to create them.",
+        "Pass the user's identity downstream from the gateway, so services don't decode the token again.",
+        "Add integration tests that go through the gateway, then start on customers and invoicing.",
+      ],
+    },
+  },
+  {
+    slug: "authenticated-app", title: "Spring Security 6 Auth Starter", year: "2023",
+    summary: "Stateless JWT authentication with Spring Security 6, using RSA-signed tokens and role-based access.",
+    highlights: ["Register and login endpoints that return a signed JWT.", "RSA key pair generated at startup, verified through the OAuth2 resource server.", "User endpoints for USER and ADMIN, admin endpoints for ADMIN only."],
+    stack: ["Java 17", "Spring Boot 3", "Spring Security 6", "JWT"], repos: [gh("Source", "AuthenticatedApp")],
+  },
+  {
+    slug: "blog-app", title: "Blog Application", year: "2023",
+    summary: "A Spring Boot blogging API with JWT auth and Swagger docs, and a React front end.",
+    highlights: ["Users, categories, posts and comments with full CRUD.", "Validation and a global exception handler.", "Image upload, search, paging and sorting.", "Swagger docs and separate dev and prod profiles."],
+    stack: ["Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "React"], repos: [gh("API source", "blog-app-api"), gh("UI source", "blog-app-ui")],
+  },
+  {
+    slug: "spring-jenkins", title: "Spring Boot with Jenkins CI", year: "2023",
+    summary: "Building and testing a Spring Boot app with a Jenkins pipeline.",
+    highlights: ["Pipeline that builds and tests on every change.", "The start of my CI/CD habits."],
+    stack: ["Java", "Spring Boot", "Jenkins"], repos: [gh("Source", "spring-jenkins")],
+  },
+  {
+    slug: "exam-portal", title: "Online Exam Portal", year: "2022",
+    summary: "An online exam portal built with Spring Boot and Angular.",
+    highlights: ["Angular front end for exam takers and admins.", "Spring Boot API for exams, questions and results."],
+    stack: ["Java", "Spring Boot", "Angular"], repos: [gh("Source", "exam-portal-SpringBoot-Angular")],
+  },
+  {
+    slug: "ecommerce-angular", title: "E-commerce with Angular", year: "2022",
+    summary: "A shopping application with an Angular storefront and a Spring Boot backend.",
+    highlights: ["Product browsing and cart flow in Angular.", "Backend API in Spring Boot."],
+    stack: ["Java", "Spring Boot", "Angular"], repos: [gh("Source", "ecommerce-SpringBoot-Angular")],
+  },
+  {
+    slug: "angular-spring-apps", title: "Angular and Spring Boot App Set", year: "2022",
+    summary: "Small full stack apps: login and registration, email sending and CRUD.",
+    highlights: ["Login and registration API with an Angular front end.", "Email sender app built on Spring Boot.", "CRUD front end and backend pair."],
+    stack: ["Java", "Spring Boot", "Angular", "TypeScript"],
+    repos: [gh("Login API", "Login-registration-API"), gh("Login UI", "Login-register-Angular"), gh("Email app", "EmailSenderAPP-Angular-SpringBoot"), gh("CRUD API", "crud-backend-springboot"), gh("CRUD UI", "CRUD-angular-frontend")],
+  },
+  {
+    slug: "go-experiments", title: "Go Experiments", year: "2022",
+    summary: "Small projects from learning Go: a bookstore API and a serverless experiment.",
+    highlights: ["A bookstore service in Go.", "A serverless project and a learning repo."],
+    stack: ["Go"], repos: [gh("Bookstore", "go-bookstore"), gh("Serverless", "go-serverless-yt"), gh("Learning", "GOlearn")],
+  },
+  {
+    slug: "weddington", title: "Weddington", year: "2021",
+    summary: "A matrimonial site with search by preference and messaging, built by a team of four that I led.",
+    highlights: ["Spring Boot with Spring Data JPA.", "Thymeleaf UI that works well on small screens.", "MySQL for profiles, preferences and messages."],
+    stack: ["Java", "Spring Boot", "Spring Data JPA", "Thymeleaf", "MySQL"], repos: [], note: "Built at Cognizant, so the code isn't public.",
+  },
+  {
+    slug: "smart-healthcare", title: "Smart Healthcare", year: "2019",
+    summary: "A hospital management system with a symptom checker and a consultant feature, by a team of four.",
+    highlights: ["MVC with Servlets, JSP views and core Java models.", "MySQL storage for hospital data.", "Symptom checker and consultant features."],
+    stack: ["Java", "Servlets", "JSP", "MySQL"], repos: [gh("Source", "HCS")],
+  },
+];
+
+export const featured = projects.filter((p) => p.study);
+export const archive = projects.filter((p) => !p.study);
+
+export const moreRepos = ["CMS", "Timetable-Generator", "Django_Attendance", "Online_Quiz", "NewsReaderApp", "BrainTrainer", "connect3", "TextUtils-React", "NewsMonkey-React", "reduxapp", "student-crud", "DataStructures"]
+  .map((name) => ({ name, url: `https://github.com/dishantkkk/${name}` }));

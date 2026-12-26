@@ -2,42 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{--bg:8 13 26;--surface:15 23 48;--ink:232 238 251;--muted:146 160 189;--line:30 42 74;--accent:110 141 255;--signal:255 180 84;color-scheme:dark}
-[data-theme="light"]{--bg:242 245 250;--surface:255 255 255;--ink:14 23 38;--muted:85 98 122;--line:216 223 235;--accent:47 91 255;--signal:224 123 0;color-scheme:light}
+:root{--bg:8 13 26;--surface:15 23 48;--ink:232 238 251;--muted:158 171 199;--line:38 51 88;--accent:125 153 255;--on-accent:8 13 26;--signal:255 180 84;--good:92 211 150;--bad:255 128 128;color-scheme:dark}
+[data-theme="light"]{--bg:242 245 250;--surface:255 255 255;--ink:14 23 38;--muted:77 89 113;--line:205 213 228;--accent:38 78 235;--on-accent:255 255 255;--signal:148 78 0;--good:9 112 62;--bad:188 32 38;color-scheme:light}
 
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{@apply bg-bg text-ink font-sans antialiased;overflow-x:hidden;transition:background-color .4s,color .4s}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{@apply bg-bg text-ink font-sans antialiased;line-height:1.65}
 ::selection{background:rgb(var(--accent)/.35)}
-a,button{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px;border-radius:8px}
+:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px;border-radius:4px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
 
 @layer components{
   .wrap{@apply mx-auto w-full max-w-6xl px-5 sm:px-8}
-  .section{@apply wrap py-24 sm:py-32}
-  .h2{@apply text-3xl sm:text-5xl font-extrabold tracking-tight}
-  .sub{@apply mt-4 max-w-2xl text-muted}
-  .chip{@apply inline-flex items-center rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-muted transition-colors}
-  .chip:hover{@apply border-accent text-accent}
-  .card{@apply relative overflow-hidden rounded-3xl border border-line bg-surface/70 backdrop-blur}
-  .btn{@apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-accent}
-  .btn-p{@apply border-accent bg-accent text-white hover:shadow-[0_12px_32px_-8px_rgb(var(--accent)/.7)]}
-  .glow-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgb(var(--accent)/.18),transparent 70%)}
-  .glow-card:hover::after{opacity:1}
+  .section{@apply wrap py-16 sm:py-24}
+  .h2{@apply max-w-3xl text-balance text-3xl font-bold leading-[1.12] tracking-tight sm:text-[2.6rem]}
+  .sub{@apply mt-3 max-w-[60ch] text-pretty text-muted}
+  .btn{@apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent}
+  .btn-p{@apply border-accent bg-accent text-on-accent hover:bg-ink hover:border-ink hover:text-bg}
+  .link{@apply font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent}
+  .panel{@apply rounded-xl border border-line bg-surface}
+  .field{@apply w-full rounded-lg border border-line bg-bg px-4 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-accent sm:text-sm}
+  .field[aria-invalid="true"]{border-color:rgb(var(--bad))}
 }
-.grad{background:linear-gradient(100deg,rgb(var(--accent)),rgb(var(--signal)));-webkit-background-clip:text;background-clip:text;color:transparent}
-.mask-fade{mask-image:linear-gradient(to bottom,#000 60%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent)}
-.mask-x{mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
-.prose-md h2{@apply mt-10 mb-3 text-2xl font-bold tracking-tight}
+
+/* Trace bars draw themselves in the order the request ran. */
+@keyframes span-grow{from{transform:scaleX(0)}}
+@keyframes span-label{from{opacity:0}}
+.span-bar{transform-origin:left;animation:span-grow var(--d,200ms) linear var(--w,0ms) backwards}
+.span-label{animation:span-label 120ms linear calc(var(--w,0ms) + var(--d,0ms)) backwards}
+.span-fail{background-image:repeating-linear-gradient(135deg,rgb(var(--bad)) 0 6px,rgb(var(--bad)/.55) 6px 12px)}
+
+.prose-md{@apply max-w-[68ch]}
+.prose-md h2{@apply mb-3 mt-12 text-2xl font-bold tracking-tight}
 .prose-md p{@apply my-4 leading-8 text-muted}
-.prose-md pre{@apply my-5 overflow-x-auto rounded-2xl border border-line bg-surface p-4 font-mono text-sm}
-.prose-md code{@apply font-mono text-sm text-signal}
-.prose-md ul{@apply my-4 list-disc space-y-2 pl-6 text-muted}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media print {
-  @page { margin: 14mm; }
-  header, footer, canvas, .no-print { display: none !important; }
-  html, body { background: #fff !important; color: #000 !important; }
-  body * { color: #000 !important; border-color: #999 !important; }
-  .resume { max-width: none !important; padding: 0 !important; }
-  main { opacity: 1 !important; transform: none !important; }
+.prose-md ul{@apply my-4 list-disc space-y-2 pl-6 text-muted marker:text-accent}
+.prose-md pre{@apply overflow-x-auto p-4 font-mono text-sm leading-6}
+.tok-key{color:rgb(var(--accent))}.tok-str{color:rgb(var(--good))}.tok-com{color:rgb(var(--muted))}
+
+/* Developer mode (five clicks on the logo). */
+html[data-dev] [data-route]{position:relative;outline:1px dashed rgb(var(--signal)/.7);outline-offset:-6px}
+html[data-dev] [data-route]::before{content:attr(data-route);position:absolute;top:10px;right:12px;z-index:5;font:500 12px var(--font-mono);color:rgb(var(--signal));background:rgb(var(--bg));padding:2px 8px}
+
+dialog::backdrop{background:rgb(var(--bg)/.75)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{margin:12mm 14mm}
+  .site-header,.site-footer,.no-print{display:none!important}
+  html,body{background:#fff!important}
+  body,body *{color:#111!important;border-color:#bbb!important}
+  .resume{max-width:none!important;padding:0!important;font-size:9.6pt;line-height:1.42}
+  .resume h1{font-size:19pt}.resume h2{font-size:11pt;margin-top:9pt;margin-bottom:3pt}
+  .resume section{break-inside:avoid}
+  .resume a{text-decoration:none}
 }

@@ -1,19 +1,36 @@
-# Dishant Kushwaha – Portfolio
+# dishantkkk.vercel.app
 
-Next.js 14 (App Router), Tailwind CSS, Framer Motion.
+My portfolio. Next.js 16, TypeScript and Tailwind CSS, with no animation or UI libraries.
 
-## Run locally
+## Run it
+
     npm install
     npm run dev
 
-## Edit content
-Everything lives in `lib/data.js`: experience, projects, skills, certifications and blog posts.
+`npm test` checks the simulations and the terminal, `npm run typecheck` and `npm run lint` check the code.
 
-## Resume button
-Put your latest PDF at `public/resume.pdf` and set `hasResume: true` in `lib/data.js`.
+## Edit content
+
+| To change | Edit |
+|---|---|
+| Name, links, education, certifications | `content/site.ts` |
+| Jobs and promotions (also draws the career chart) | `content/experience.ts` |
+| Projects and case studies | `content/projects.ts` |
+| Skills and their remarks | `content/skills.ts` |
+| Jokes and Easter eggs | `content/microcopy.ts` |
+| Terminal commands | `lib/terminal.ts` |
+| Articles | add a `.md` file to `content/posts` |
+
+YouTube videos update by themselves: the site reads the newest three full-length videos every hour, and falls back to `content/videos.ts` if YouTube doesn't answer.
+
+## Resume PDF
+
+The `/resume` page and the PDF come from the same content. After editing, run `npm run build && npm start`, then `npm run resume` in another terminal.
 
 ## Contact form
-Create a free key at resend.com, then set `RESEND_API_KEY` (and optionally `CONTACT_TO_EMAIL`) in Vercel → Project → Settings → Environment Variables.
+
+Works through FormSubmit, which emails a one-time confirmation link on first use. To use Resend instead, set `RESEND_API_KEY` (and optionally `CONTACT_TO_EMAIL`) in Vercel.
 
 ## Deploy
-Push to GitHub, import the repo on vercel.com, and deploy. Every push redeploys automatically.
+
+Every push to `master` goes live. Other branches get a preview link.
