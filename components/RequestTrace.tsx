@@ -59,11 +59,11 @@ export default function RequestTrace() {
           const on = picked === s.id;
           const css = { left: `${(s.start / trace.total) * 100}%`, width: `max(3px, ${(s.ms / trace.total) * 100}%)`, "--w": `${s.start * scale}ms`, "--d": `${Math.max(60, s.ms * scale)}ms` } as React.CSSProperties;
           return (
-            <button key={`${run.id}-${s.id}`} onClick={() => setPicked(on ? null : s.id)} aria-pressed={on} aria-label={`${s.name} ${s.kind === "skip" ? "skipped" : `${s.ms} ms${s.kind === "fail" ? ", failed" : ""}`}. Explain`}
+            <button key={`${run.id}-${s.id}`} onClick={() => setPicked(on ? null : s.id)} aria-pressed={on}
               className={`grid w-full grid-cols-[7.2rem_1fr_3.6rem] items-center gap-2 rounded px-2 py-[5px] text-left text-[13px] hover:bg-bg/70 ${on ? "bg-bg/70" : ""}`}>
-              <span className="truncate text-muted" style={{ paddingLeft: `${s.depth * 0.6}rem` }}>{s.name}</span>
+              <span className="truncate text-muted" style={{ paddingLeft: `${s.depth * 0.6}rem` }}>{s.name}<span className="sr-only">: </span></span>
               <span className="relative h-2.5">{s.kind !== "skip" && <span className={`absolute inset-y-0 rounded-sm ${run.id ? "span-bar" : ""} ${s.kind === "fail" ? (s.id.startsWith("db") ? "span-fail" : "bg-bad/40") : s.depth === 2 ? "bg-signal" : s.id === "gateway" || s.id === "service" ? "bg-accent/50" : "bg-accent"}`} style={css} />}</span>
-              <span className="text-right font-mono text-xs tabular-nums text-muted">{s.kind === "skip" ? "skipped" : `${s.ms} ms`}</span>
+              <span className="text-right font-mono text-xs tabular-nums text-muted">{s.kind === "skip" ? "skipped" : `${s.ms} ms`}<span className="sr-only">{s.kind === "fail" && ", failed"}, explain</span></span>
             </button>
           );
         })}
