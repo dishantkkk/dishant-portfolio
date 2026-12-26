@@ -4,7 +4,7 @@ import NetworkCanvas from "./NetworkCanvas";
 import Terminal from "./Terminal";
 import Typed from "./Typed";
 import Magnetic from "./Magnetic";
-import { Github, Linkedin, Mail, Download, Youtube } from "./Icons";
+import { Github, Linkedin, Mail, Download, Youtube, Instagram } from "./Icons";
 import { site, roles } from "@/lib/data";
 
 const word = (t, d) => (
@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24">
       <NetworkCanvas className="mask-fade absolute inset-0 -z-10 h-full w-full opacity-70" />
-      <div className="wrap grid items-center gap-12 py-12 lg:grid-cols-[1.15fr_.85fr]">
+      <div className="wrap grid grid-cols-1 items-center gap-12 py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
         <div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="chip mb-6 gap-2"><span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />Open to interesting backend work · {site.location}</motion.p>
           <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl" aria-label={site.name}>
@@ -33,7 +33,7 @@ export default function Hero() {
             {site.hasResume && <Magnetic><a href={site.resume} className="btn"><Download /> Resume</a></Magnetic>}
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7 }} className="mt-8 flex gap-3 text-muted">
-            {[[site.github, Github, "GitHub"], [site.linkedin, Linkedin, "LinkedIn"], [site.youtube, Youtube, "YouTube"], [`mailto:${site.email}`, Mail, "Email"]].map(([h, I, l]) => (
+            {[[site.github, Github, "GitHub"], [site.linkedin, Linkedin, "LinkedIn"], [site.youtube, Youtube, "YouTube"], [site.instagram, Instagram, "Instagram"], [`mailto:${site.email}`, Mail, "Email"]].map(([h, I, l]) => (
               <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={l} className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/70 transition hover:-translate-y-1 hover:border-accent hover:text-accent"><I /></a>
             ))}
           </motion.div>

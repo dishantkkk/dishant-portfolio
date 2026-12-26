@@ -21,7 +21,7 @@ export default function Nav() {
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-all ${solid ? "border-b border-line bg-bg/75 backdrop-blur-xl" : ""}`} style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
         <div className="wrap flex h-16 items-center justify-between">
-          <Link href="/" className="text-lg font-extrabold tracking-tight">dishant<span className="text-accent">.dev</span></Link>
+          <Link href="/" className="text-lg font-extrabold tracking-tight">dishant<span className="text-accent">kkk</span></Link>
           <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Main">
             {links.map((l) => (
               <Link key={l} href={`/#${l}`} className={`relative capitalize transition-colors hover:text-ink ${active === l ? "text-ink" : ""}`}>

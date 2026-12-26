@@ -31,7 +31,7 @@ export default function Home() {
           <Reveal delay={0.1} className="space-y-5 text-muted">
             <p>I’m a backend engineer from Ghaziabad, now working in Bengaluru. I started with Java in 2018, trained as a full stack developer, and have worked in production since 2021 across Cognizant, Brillio and JPMorganChase.</p>
             <p>My day to day is designing APIs and services, moving messages through Kafka, and getting everything running on Kubernetes with reliable pipelines. I’ve led a cloud migration, load tested services under real traffic, and built two internal products end to end on my own.</p>
-            <p>Lately I’ve been building AI agents that take repetitive engineering work off people’s plates. Outside work I run <a className="text-accent underline" href={site.youtube} target="_blank" rel="noreferrer">Tech Behind It</a>, a YouTube channel where I explain the tech behind everyday apps like UPI and Instagram, in a fun and simple way.</p>
+            <p>Lately I’ve been building AI agents that take repetitive engineering work off people’s plates. Outside work I run <a className="text-accent underline" href={site.youtube} target="_blank" rel="noreferrer">{site.channel}</a>, a YouTube channel where I explain the tech behind everyday apps like UPI, Instagram and Blinkit in a fun, simple way, and share life as a software engineer.</p>
           </Reveal>
           <Reveal delay={0.2} className="card p-6 sm:p-8">
             <h3 className="font-bold">Education</h3>
@@ -78,7 +78,7 @@ export default function Home() {
       </section>
 
       <section id="videos" className="section">
-        <Reveal><h2 className="h2">Tech Behind It</h2><p className="sub">My YouTube channel, where I explain the tech behind the apps you use every day, as a backend engineer would.</p></Reveal>
+        <Reveal><h2 className="h2">{site.channel}</h2><p className="sub">My YouTube channel. It starts with Tech Behind It, animated explainers on the apps you use every day, with software, AI and career videos alongside. Always a work in progress. I’m also on <a className="text-accent underline" href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>.</p></Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {videos.map((v, i) => (
             <Reveal key={v.id} delay={i * 0.08}>
@@ -98,7 +98,7 @@ export default function Home() {
             <a href={site.youtube} target="_blank" rel="noreferrer" className="card glow-card flex h-full min-h-[220px] flex-col items-center justify-center gap-3 p-8 text-center transition hover:border-accent">
               <span className="grid h-14 w-14 place-items-center rounded-full bg-red-600 text-white"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
               <h3 className="text-lg font-bold">New video every week</h3>
-              <p className="text-sm text-muted">UPI, Instagram, the internet and more, explained with fun animations.</p>
+              <p className="text-sm text-muted">UPI, Instagram, Blinkit and more, explained with fun animations.</p>
               <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">Visit the channel <Arrow /></span>
             </a>
           </Reveal>

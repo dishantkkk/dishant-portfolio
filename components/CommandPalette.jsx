@@ -16,7 +16,8 @@ export default function CommandPalette({ open, setOpen }) {
     { g: "Links", l: "Resume", run: () => router.push("/resume") },
   { g: "Links", l: "GitHub", run: () => window.open(site.github, "_blank") },
     { g: "Links", l: "LinkedIn", run: () => window.open(site.linkedin, "_blank") },
-    { g: "Links", l: "YouTube: Tech Behind It", run: () => window.open(site.youtube, "_blank") },
+    { g: "Links", l: `YouTube: ${site.channel}`, run: () => window.open(site.youtube, "_blank") },
+    { g: "Links", l: "Instagram", run: () => window.open(site.instagram, "_blank") },
     { g: "Links", l: "Send an email", run: () => (window.location.href = `mailto:${site.email}`) },
   ], [router]);
   const list = items.filter((x) => x.l.toLowerCase().includes(q.toLowerCase()) || x.g.toLowerCase().includes(q.toLowerCase())).slice(0, 9);
