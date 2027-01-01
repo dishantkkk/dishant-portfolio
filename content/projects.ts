@@ -164,8 +164,8 @@ export const projects: Project[] = [
   {
     slug: "go-experiments", title: "Go Experiments", year: "2022",
     summary: "Small projects from learning Go: a bookstore API and a serverless experiment.",
-    highlights: ["A bookstore service in Go.", "A serverless project and a learning repo."],
-    stack: ["Go"], repos: [gh("Bookstore", "go-bookstore"), gh("Serverless", "go-serverless-yt"), gh("Learning", "GOlearn")],
+    highlights: ["A bookstore service in Go.", "A small serverless project."],
+    stack: ["Go"], repos: [gh("Bookstore", "go-bookstore"), gh("Serverless", "go-serverless-yt")],
   },
   {
     slug: "weddington", title: "Weddington", year: "2021",
