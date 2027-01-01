@@ -11,11 +11,51 @@ export type Project = {
   repos: { label: string; url: string }[];
   /** Featured projects get a case study. The rest live in the archive. */
   study?: CaseStudy; note?: string;
+  image?: { src: string; alt: string; width: number; height: number; caption: string };
 };
 
 const gh = (label: string, repo: string) => ({ label, url: `https://github.com/dishantkkk/${repo}` });
 
 export const projects: Project[] = [
+  {
+    slug: "debug-singh", title: "Debug Singh", year: "2027",
+    summary: "A command-line detective duck that reads your stack trace and files an FIR against the bug, with a real cause and a real fix.",
+    highlights: [
+      "Recognises 44 common errors from Java, Spring Boot, Kafka, databases, Docker, Kubernetes, builds and the terminal.",
+      "Skips the framework noise, finds the deepest \"Caused by\" and points at the first line that is yours.",
+      "Runs your command, reads a log file or takes piped output, and keeps your command's exit code so scripts still work.",
+      "Masks the passwords, tokens and keys it recognises before writing the report.",
+      "Saves the FIR as an image to share, with an option to hide names from your code.",
+      "If it doesn't know an error, it says so. A model on your own computer can take a guess, clearly marked as one.",
+    ],
+    stack: ["JavaScript", "Node.js 20", "SVG", "Ollama (optional)"],
+    repos: [gh("Source", "debug-singh")],
+    image: { src: "/debug-singh/fir-example.webp", width: 720, height: 900, alt: "An FIR card for a NullPointerException. Crime scene: OrderService.java, line 42. Main suspect: Customer.getAddress(). Verdict: Customer.getAddress() is null when this line runs.", caption: "An FIR, or First Information Report, is what the police in India write when you report a crime. Your stack trace qualifies." },
+    study: {
+      status: "Version 0.1, open source under the MIT License. Installed from GitHub, not on npm yet.",
+      problem: "A Spring Boot stack trace can run for pages, and the two lines that matter are the deepest cause and the first line of your own code. Finding them is the same dull work every time.",
+      solution: "A small command-line tool does the finding. It cleans the log, picks out the root cause, matches it against a list of known errors and explains it in plain words. The jokes are there so that you read the explanation.",
+      layers: [
+        { boxes: [{ name: "Your command", note: "mvn test, for example" }, { name: "Piped output", note: "docker logs" }, { name: "A log file" }], link: "text" },
+        { boxes: [{ name: "Clean and redact", note: "strip colours, mask secrets" }], link: "safe text" },
+        { boxes: [{ name: "Parser", note: "root cause, your first line" }, { name: "Rules", note: "44 known errors" }], link: "the case file" },
+        { boxes: [{ name: "Terminal report" }, { name: "Image card", note: "PNG or SVG" }, { name: "JSON" }] },
+      ],
+      supporting: ["Ollama on your own computer, only for unsolved cases"],
+      decisions: [
+        { title: "Rules first, AI only if asked", why: "The same error gets the same answer every time, offline and instantly. No account and no API key.", cost: "Every new error has to be taught by hand." },
+        { title: "Say \"I don't know\"", why: "A confident wrong fix costs more time than no fix.", cost: "Some cases stay open, which is bad for a detective's reputation." },
+        { title: "Mask secrets before anything else", why: "Logs leak passwords. The report, the image and the optional model only ever get text that has been through the filter.", cost: "It works on patterns, so it's a safety net and not a guarantee." },
+        { title: "Only talk to a model on this computer", why: "Work logs shouldn't leave the laptop. Any address that isn't local is refused.", cost: "You need Ollama installed, and small models guess less well." },
+      ],
+      improve: [
+        "Publish it to npm, so installing takes one command.",
+        "Read stack traces from other languages. Today only Java-style traces give a crime scene.",
+        "Keep the command's colours. Output is captured through a pipe, so many tools switch them off.",
+        "Report more than one crime when a log contains several.",
+      ],
+    },
+  },
   {
     slug: "task-management", title: "Task Management System", year: "2025",
     summary: "A task manager whose overdue tasks close themselves, exactly once, however many copies of the service are running.",

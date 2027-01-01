@@ -103,6 +103,8 @@ export default async function Home() {
             <h2 className="h2">Stuck on a bug? Tell the duck.</h2>
             <p className="sub">This is Debug Singh. He’s a rubber duck, and he handles my toughest investigations by asking very annoying questions.</p>
             <p className="sub">It’s a real technique: explain the problem out loud, one step at a time, and you usually hear the mistake yourself. Try him. His rates are reasonable.</p>
+            <p className="sub">He also has a real job. I built him into a command-line tool that reads a stack trace and files an FIR against the bug.</p>
+            <Link href="/projects/debug-singh" className="btn mt-6">See the Debug Singh project</Link>
           </div>
           <Interrogation />
         </div>

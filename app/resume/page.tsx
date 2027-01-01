@@ -23,7 +23,7 @@ export default function Resume() {
       <H>Internship and training</H>
       <ul className="list-disc pl-5">{early.map((e) => <li key={e.id}>{e.roles[0].title}, {e.company}, {monthLabel(e.roles[0].from)} – {monthLabel(e.roles[0].to)}</li>)}</ul>
       <H>Selected projects</H>
-      {projects.filter((p) => p.study).map((p) => <section key={p.slug} className="mb-2"><h3 className="font-bold">{p.title}{p.slug === "saas-crm-billing" ? " (in progress)" : ""}</h3><p>{p.summary}</p><p className="text-muted">{p.stack.join(", ")}</p></section>)}
+      {projects.filter((p) => p.study && p.slug !== "debug-singh").map((p) => <section key={p.slug} className="mb-2"><h3 className="font-bold">{p.title}{p.slug === "saas-crm-billing" ? " (in progress)" : ""}</h3><p>{p.summary}</p><p className="text-muted">{p.stack.join(", ")}</p></section>)}
       <H>Education</H>
       <p>{education.degree}, {education.school}, {education.university}. {education.period}. CGPA {education.cgpa}.</p>
       <H>Certifications</H>

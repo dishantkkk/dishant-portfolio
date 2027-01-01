@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Back, Github } from "@/components/Icons";
@@ -28,6 +29,7 @@ export default async function ProjectPage({ params }: P) {
         <dt className="text-muted">Stack</dt><dd>{p.stack.join(", ")}</dd>
         <dt className="text-muted">Code</dt><dd>{p.repos.length ? <span className="flex flex-wrap gap-x-5">{p.repos.map((r) => <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="link inline-flex min-h-[32px] items-center gap-1.5"><Github width={16} height={16} />{r.label}</a>)}</span> : p.note}</dd>
       </dl>
+      {p.image && <figure className="mt-12 grid items-end gap-5 sm:grid-cols-[minmax(0,22rem)_minmax(0,18rem)]"><Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} unoptimized className="w-full rounded-xl border border-line" /><figcaption className="text-sm text-muted">{p.image.caption}</figcaption></figure>}
       {s && <><div className="mt-12 grid gap-10 md:grid-cols-2"><Block title="The problem"><p className="text-muted">{s.problem}</p></Block><Block title="The approach"><p className="text-muted">{s.solution}</p></Block></div><Architecture s={s} /></>}
       <Block title="What it does" className="mt-14"><ul className={`max-w-[68ch] ${bullets}`}>{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul></Block>
       {s && <>
