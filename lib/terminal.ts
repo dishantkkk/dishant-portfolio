@@ -15,6 +15,7 @@ export const commands: Cmd[] = [
   { name: "experience", about: "Where I've worked", run: () => go("/#experience", "Fetching professional history… starting from Hello World.") },
   { name: "projects", about: "Things I've built", run: () => go("/#projects", "Opening projects.") },
   { name: "playground", about: "Fight over a movie seat", run: () => go("/#playground", "One seat left. Good luck.") },
+  { name: "duck", about: "Report a bug to Debug Singh", run: () => go("/#debug-singh", "Waking up Debug Singh…", "He says this had better be reproducible.") },
   { name: "skills", about: "The tech stack", run: () => go("/#skills", "Opening skills.") },
   { name: "blog", about: "Notes from the backend", run: () => go("/blog", "Opening notes.") },
   { name: "resume", about: "Open the resume", run: () => go("/resume", "Opening the formal version of me.") },
@@ -32,7 +33,7 @@ export const commands: Cmd[] = [
   { name: "git blame", about: "", hidden: true, run: () => ({ lines: ["Every line: Dishant.", "Let's focus on solutions."] }) },
   { name: "rm -rf /", about: "", hidden: true, run: () => ({ lines: ["Nice try. This is a portfolio."] }) },
   { name: "deploy", about: "", hidden: true, run: () => ({ lines: ["Deployment simulated.", "It's Friday somewhere, so that's as far as we go."] }) },
-  { name: "ls", about: "", hidden: true, run: () => ({ lines: ["about  experience  projects  playground  skills  blog  contact"] }) },
+  { name: "ls", about: "", hidden: true, run: () => ({ lines: ["about  experience  projects  playground  duck  skills  blog  contact"] }) },
 ];
 
 export function runCommand(input: string, ctx: Ctx): Reply {

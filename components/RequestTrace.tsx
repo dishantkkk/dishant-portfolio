@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { closedBreaker, explain, rateLimitedTrace, simulateRequest, tickBreaker, COOLDOWN_MS, type Trace } from "@/lib/sim/request";
-import { rateLimited } from "@/content/microcopy";
+import { duckOnTrace, rateLimited, type DuckLine } from "@/content/microcopy";
+import Duck, { usePoses } from "./Duck";
 
 // The first few are sensible. After that, the API gets to know you.
 const endpoints: [string, number?, string?][] = [
@@ -18,6 +19,11 @@ export default function RequestTrace() {
   const [run, setRun] = useState<Run>(first), [cacheHit, setCache] = useState(false), [dbDown, setDown] = useState(false);
   const [breaker, setBreaker] = useState(closedBreaker), [picked, setPicked] = useState<string | null>(null);
   const sends = useRef<number[]>([]), count = useRef(0);
+  const [says, setSays] = useState<DuckLine>(duckOnTrace.idle), verdict = useRef(0);
+  usePoses();
+  useEffect(() => () => clearTimeout(verdict.current), []);
+  // He waits for the bars to finish before giving his verdict.
+  const report = (line: DuckLine) => { clearTimeout(verdict.current); setSays(duckOnTrace.working); verdict.current = window.setTimeout(() => setSays(line), PLAY_MS); };
 
   // Let an open circuit become half-open on its own, so the state on screen is never stale.
   useEffect(() => {
@@ -30,18 +36,24 @@ export default function RequestTrace() {
     const now = Date.now();
     sends.current = [...sends.current.filter((t) => now - t < 3000), now];
     count.current++; setPicked(null);
-    if (sends.current.length > 7) { setRun({ trace: { ...rateLimitedTrace(breaker), summary: rateLimited }, path: "/api/dishant", status: 429, label: names[429], id: count.current }); return; }
+    if (sends.current.length > 7) { setRun({ trace: { ...rateLimitedTrace(breaker), summary: rateLimited }, path: "/api/dishant", status: 429, label: names[429], id: count.current }); report(duckOnTrace.spam); return; }
     const trace = simulateRequest({ cacheHit, dbDown, breaker, now });
     const [path, code, label] = endpoints[(count.current - 1) % endpoints.length];
     const status = trace.status === 200 ? code ?? 200 : trace.status;
     setBreaker(trace.breaker);
     setRun({ trace, path, status, label: trace.status === 200 ? label ?? names[200] : names[503], id: count.current });
+    report(trace.status !== 200 ? (trace.attempts ? duckOnTrace.down : duckOnTrace.breaker) : status !== 200 ? duckOnTrace.silly : trace.attempts ? duckOnTrace.fine : duckOnTrace.cached);
     window.dispatchEvent(new Event("mesh:burst"));
   };
 
   const { trace } = run, scale = PLAY_MS / trace.total;
   const tone = run.status < 400 ? "text-good" : "text-bad";
   return (
+    <div>
+      <div className="flex items-end justify-end gap-4 pr-2 sm:pr-5">
+        <p className="bubble mb-10 max-w-[15rem] text-sm leading-5"><span className="block text-xs text-muted">Debug Singh, bug detective</span>{says.line}</p>
+        <Duck pose={says.pose} size={150} priority className="relative z-10 -mb-1.5 w-[116px] shrink-0 sm:w-[150px]" />
+      </div>
     <div className="panel overflow-hidden shadow-[0_24px_60px_-36px_rgb(0_0_0/.7)]" role="group" aria-label="Simulated request trace">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4">
         <button onClick={send} className="btn btn-p">Click me</button>
@@ -75,6 +87,7 @@ export default function RequestTrace() {
         <span>A simulation. The timings are illustrative.</span>
         <span>Circuit breaker: <span className={breaker.state === "closed" ? "text-good" : breaker.state === "open" ? "text-bad" : "text-signal"}>{breaker.state}</span></span>
       </p>
+    </div>
     </div>
   );
 }

@@ -39,6 +39,7 @@ const ctx = { github: "g", linkedin: "l", youtube: "y", instagram: "i", resume: 
 test("terminal only answers from its list", () => {
   assert.equal(runCommand("  WHOAMI ", ctx).lines[0], "Dishant Kushwaha. Backend engineer.");
   assert.deepEqual(runCommand("sudo hire dishant", ctx).action, { type: "go", href: "/#contact" });
+  assert.deepEqual(runCommand("duck", ctx).action, { type: "go", href: "/#debug-singh" });
   assert.match(runCommand("alert(1)", ctx).lines[0], /command not found/);
   assert.match(runCommand("constructor", ctx).lines[0], /command not found/);
 });

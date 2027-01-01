@@ -14,12 +14,12 @@ export default function Hero() {
       <div className="wrap grid grid-cols-1 items-center gap-12 py-14 sm:py-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:py-10">
         <div>
           <h1>
-            <span className="block text-xl font-bold sm:text-2xl">{site.shortName}</span>
-            <span className="mt-1 block text-base font-normal text-muted">{site.positioning.join(". ")}.</span>
-            <span className="mt-7 block text-balance text-[2.35rem] font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-6xl"><span className="block">You click a button.</span> I handle everything that happens next.</span>
+            <span className="block font-sans text-xl font-bold sm:text-2xl">{site.shortName}</span>
+            <span className="mt-1 block font-sans text-base font-normal text-muted">{site.positioning.join(". ")}.</span>
+            <span className="mt-7 block text-balance text-[2.6rem] font-bold leading-[1.06] tracking-[-0.02em] sm:text-7xl"><span className="block">I build backends.</span> <span className="text-accent">My duck finds bugs.</span></span>
           </h1>
           <p className="mt-6 max-w-[56ch] text-pretty text-muted sm:text-lg">
-            I’m a {site.jobTitle} at {site.employer} in Bengaluru. For {yearsSince(site.inProductionSince)}+ years I’ve built the part you never see: Java and Spring Boot services, Kafka pipelines and Kubernetes deployments that are supposed to be boring.
+            You click a button. I handle everything that happens next. I’m a {site.jobTitle} at {site.employer} in Bengaluru. For {yearsSince(site.inProductionSince)}+ years I’ve built the part you never see: Java and Spring Boot services, Kafka pipelines and Kubernetes deployments that are supposed to be boring.
           </p>
           <HeroActions />
           <ul className="-ml-2.5 mt-4 flex text-muted">

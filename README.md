@@ -18,6 +18,8 @@ My portfolio. Next.js 16, TypeScript and Tailwind CSS, with no animation or UI l
 | Projects and case studies | `content/projects.ts` |
 | Skills and their remarks | `content/skills.ts` |
 | Jokes and Easter eggs | `content/microcopy.ts` |
+| What Debug Singh says | `duckOnTrace` and `interrogation` in `content/microcopy.ts` |
+| Debug Singh's poses | `public/debug-singh` (440 px WebP) |
 | Terminal commands | `lib/terminal.ts` |
 | Articles | add a `.md` file to `content/posts` |
 

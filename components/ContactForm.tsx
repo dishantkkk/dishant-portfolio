@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { site } from "@/content/site";
+import Duck from "./Duck";
 
 type State = { s: "idle" | "sending" | "done" } | { s: "error"; msg: string };
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -37,7 +38,7 @@ export default function ContactForm() {
       <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <button disabled={st.s === "sending"} title="POST /api/contact" className="btn btn-p disabled:opacity-60">{st.s === "sending" ? "Sending…" : "Send message"}</button>
       <div role="status" className="min-h-[3rem] text-sm">
-        {st.s === "done" && <p className="text-good">200 OK. Your message is on its way to my inbox, queued for a human response.</p>}
+        {st.s === "done" && <div className="flex items-center gap-4"><Duck pose="laughing" size={88} className="w-[88px] shrink-0" /><p className="text-good">200 OK. Your message is on its way to my inbox, queued for a human response. The duck has been informed.</p></div>}
         {st.s === "error" && <p className="text-bad">{st.msg} You can also write to <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
       </div>
     </form>

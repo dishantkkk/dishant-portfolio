@@ -38,7 +38,7 @@ export default function SeatRace() {
           <div className="mx-auto w-44 lg:mx-0" aria-hidden="true">
             <div className="h-1.5 rounded-full bg-muted/50" /><p className="mb-3 mt-1 text-center text-xs text-muted">screen this way</p>
             <div className="grid grid-cols-6 gap-1.5">
-              {Array.from({ length: 24 }, (_, i) => <span key={i} className={`h-5 rounded-t-md rounded-b-sm transition-colors ${i !== 15 ? "bg-muted/30" : owners.length > 1 ? "bg-bad" : owners.length ? "bg-good" : w.lock ? "bg-signal" : "bg-accent"}`} />)}
+              {Array.from({ length: 24 }, (_, i) => <span key={i} className={`h-5 rounded-t-md rounded-b-sm transition-colors ${i !== 15 ? "bg-muted/30" : owners.length > 1 ? "bg-bad" : owners.length ? "bg-good" : w.lock ? "bg-signal" : "bg-duck"}`} />)}
             </div>
           </div>
           <p className="mt-4 text-center text-sm lg:text-left"><span className="font-semibold">Seat C4:</span> {owners.length ? `sold to ${owners.map((o) => o.name).join(" and ")}` : w.lock ? `locked by ${w.lock === "asha" ? "Asha" : "Rahul"}` : "the last one free"}</p>

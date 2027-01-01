@@ -3,6 +3,7 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import { CareerTrace, Jobs, Disclosure } from "@/components/CareerTrace";
 import SeatRace from "@/components/SeatRace";
+import Interrogation from "@/components/Interrogation";
 import SkillsTable from "@/components/SkillsTable";
 import ContactForm from "@/components/ContactForm";
 import Thumb from "@/components/Thumb";
@@ -96,6 +97,17 @@ export default async function Home() {
         <p className="mt-4 max-w-[70ch] text-sm text-muted">This is an illustration of locking in general, not of how any particular booking site works. It runs in your browser and nobody’s evening was ruined.</p>
       </section>
 
+      <section id="debug-singh" data-route="POST /debug-singh/complaints" className="section !pt-0">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-16">
+          <div>
+            <h2 className="h2">Stuck on a bug? Tell the duck.</h2>
+            <p className="sub">This is Debug Singh. He’s a rubber duck, and he handles my toughest investigations by asking very annoying questions.</p>
+            <p className="sub">It’s a real technique: explain the problem out loud, one step at a time, and you usually hear the mistake yourself. Try him. His rates are reasonable.</p>
+          </div>
+          <Interrogation />
+        </div>
+      </section>
+
       <section id="skills" data-route="GET /skills" className="section !pt-0">
         <h2 className="h2">My technology stack</h2>
         <p className="sub">Tools I use to turn requirements into working software. The underlined ones have opinions attached.</p>
@@ -104,7 +116,7 @@ export default async function Home() {
 
       <section id="content" data-route="GET /videos" className="section !pt-0">
         <h2 className="h2">When I’m not debugging</h2>
-        <p className="sub">I’m explaining what happens after someone clicks a button. {channel.name} is my channel about the tech behind everyday apps, software engineering, and the things I’m still figuring out.</p>
+        <p className="sub">I’m explaining what happens after someone clicks a button. {channel.name} is my channel about the tech behind everyday apps, software engineering, and the things I’m still figuring out. On LinkedIn I post System Design in Everyday Life, a carousel series that does the same in a few slides.</p>
         <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
           {videos.map((v) => (
             <li key={v.id}>

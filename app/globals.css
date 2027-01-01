@@ -2,12 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{--bg:8 13 26;--surface:15 23 48;--ink:232 238 251;--muted:158 171 199;--line:38 51 88;--accent:125 153 255;--on-accent:8 13 26;--signal:255 180 84;--good:92 211 150;--bad:255 128 128;color-scheme:dark}
-[data-theme="light"]{--bg:242 245 250;--surface:255 255 255;--ink:14 23 38;--muted:77 89 113;--line:205 213 228;--accent:38 78 235;--on-accent:255 255 255;--signal:148 78 0;--good:9 112 62;--bad:188 32 38;color-scheme:light}
+:root{--bg:4 28 21;--surface:10 43 33;--ink:255 245 215;--muted:172 192 175;--line:35 77 61;--accent:255 205 60;--on-accent:5 46 35;--signal:255 150 84;--good:124 214 152;--bad:255 140 130;--duck:255 205 60;color-scheme:dark}
+[data-theme="light"]{--bg:255 245 215;--surface:255 252 241;--ink:5 46 35;--muted:73 92 82;--line:222 211 172;--accent:8 116 75;--on-accent:255 252 241;--signal:184 64 10;--good:9 112 62;--bad:180 30 36;--duck:247 196 12;color-scheme:light}
 
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{@apply bg-bg text-ink font-sans antialiased;line-height:1.65}
+h1,h2,.display{font-family:var(--font-display),Georgia,serif;font-variant-numeric:lining-nums}
+.resume h1,.resume h2{font-family:inherit}
 ::selection{background:rgb(var(--accent)/.35)}
 :focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px;border-radius:4px}
 summary{cursor:pointer;list-style:none}
@@ -22,6 +24,8 @@ summary::-webkit-details-marker{display:none}
   .btn-p{@apply border-accent bg-accent text-on-accent hover:bg-ink hover:border-ink hover:text-bg}
   .link{@apply font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent}
   .panel{@apply rounded-xl border border-line bg-surface}
+  .bubble{@apply relative rounded-xl border border-line bg-surface px-4 py-3}
+  .bubble::after{content:"";position:absolute;right:-7px;bottom:16px;width:12px;height:12px;rotate:45deg;background:rgb(var(--surface));border-top:1px solid rgb(var(--line));border-right:1px solid rgb(var(--line))}
   .field{@apply w-full rounded-lg border border-line bg-bg px-4 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-accent sm:text-sm}
   .field[aria-invalid="true"]{border-color:rgb(var(--bad))}
 }
@@ -39,6 +43,11 @@ summary::-webkit-details-marker{display:none}
 .prose-md ul{@apply my-4 list-disc space-y-2 pl-6 text-muted marker:text-accent}
 .prose-md pre{@apply overflow-x-auto p-4 font-mono text-sm leading-6}
 .tok-key{color:rgb(var(--accent))}.tok-str{color:rgb(var(--good))}.tok-com{color:rgb(var(--muted))}
+
+/* Debug Singh is drawn with a dark outline, so on the dark theme he gets a cream sticker edge. */
+html:not([data-theme="light"]) .duck{filter:drop-shadow(1.5px 0 0 rgb(var(--ink))) drop-shadow(-1.5px 0 0 rgb(var(--ink))) drop-shadow(0 1.5px 0 rgb(var(--ink))) drop-shadow(0 -1.5px 0 rgb(var(--ink)))}
+@keyframes duck-in{from{transform:translateY(8px) rotate(-5deg)}60%{transform:translateY(-5px) rotate(2deg)}}
+.duck-in{transform-origin:50% 100%;animation:duck-in 320ms ease-out}
 
 /* Developer mode (five clicks on the logo). */
 html[data-dev] [data-route]{position:relative;outline:1px dashed rgb(var(--signal)/.7);outline-offset:-6px}
