@@ -12,7 +12,6 @@ export const experience: Job[] = [
     id: "jpmorganchase", company: "JPMorganChase", place: "Bengaluru", kind: "job",
     gist: "Backend services in Java. The log level for this entry is set to INFO.",
     roles: [{ title: "Software Engineer II", from: "2024-10", to: null }],
-    // Keep this general: no product names, internal projects, architecture or numbers from work.
     points: [
       "Design, build and run backend services and REST APIs with Java and Spring Boot.",
       "Work on the whole life of a service: design, code, tests, deployment and support.",
