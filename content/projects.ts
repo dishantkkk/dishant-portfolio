@@ -46,7 +46,7 @@ export const projects: Project[] = [
         { title: "Rules first, AI only if asked", why: "The same error gets the same answer every time, offline and instantly. No account and no API key.", cost: "Every new error has to be taught by hand." },
         { title: "Say \"I don't know\"", why: "A confident wrong fix costs more time than no fix.", cost: "Some cases stay open, which is bad for a detective's reputation." },
         { title: "Mask secrets before anything else", why: "Logs leak passwords. The report, the image and the optional model only ever get text that has been through the filter.", cost: "It works on patterns, so it's a safety net and not a guarantee." },
-        { title: "Only talk to a model on this computer", why: "Work logs shouldn't leave the laptop. Any address that isn't local is refused.", cost: "You need Ollama installed, and small models guess less well." },
+        { title: "Only talk to a model on this computer", why: "Logs shouldn't leave the laptop. Any address that isn't local is refused.", cost: "You need Ollama installed, and small models guess less well." },
       ],
       improve: [
         "Publish it to npm, so installing takes one command.",
