@@ -10,16 +10,15 @@ export type Job = {
 export const experience: Job[] = [
   {
     id: "jpmorganchase", company: "JPMorganChase", place: "Bengaluru", kind: "job",
-    gist: "Two internal products, owned end to end.",
+    gist: "Backend services in Java. The log level for this entry is set to INFO.",
     roles: [{ title: "Software Engineer II", from: "2024-10", to: null }],
+    // Keep this general: no product names, internal projects, architecture or numbers from work.
     points: [
-      "Delivered two internal products as the sole developer: a document management service, and a task and workflow management system.",
-      "Built the workflow system on PostgreSQL, Kafka and Redis, using ShedLock so a scheduled job runs once even when several instances are up.",
-      "Design, build and run Java and Spring Boot services and REST APIs on Docker, Kubernetes and AWS EKS.",
-      "Designed APIs around 300–500 ms response-time targets.",
-      "Built AI agents for developer productivity that take on repetitive, multi-step engineering chores.",
+      "Design, build and run backend services and REST APIs with Java and Spring Boot.",
+      "Work on the whole life of a service: design, code, tests, deployment and support.",
+      "Use containers, Kubernetes and AWS day to day.",
     ],
-    stack: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "ShedLock", "Docker", "Kubernetes", "AWS EKS"],
+    stack: ["Java", "Spring Boot", "Docker", "Kubernetes", "AWS"],
   },
   {
     id: "brillio", company: "Brillio", place: "Bengaluru", kind: "job",

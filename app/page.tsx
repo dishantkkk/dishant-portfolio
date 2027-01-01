@@ -23,7 +23,7 @@ export default async function Home() {
   const stats = [
     { n: `${years}+`, label: "years in production", aside: "Still learning." },
     { n: "3", label: "companies", aside: "Same Java, different opinions about it." },
-    { n: "2", label: "internal products built solo", aside: "Nobody else to blame." },
+    { n: "1", label: "detective duck on staff", aside: "Paid entirely in compliments." },
     { n: "2", label: "clouds in production", aside: "AWS and Azure. Both bill monthly." },
     { n: repos, label: "public repositories", aside: "Some survived the first commit." },
   ];
@@ -47,8 +47,8 @@ export default async function Home() {
             <h2 className="h2">Hey, I’m Dishant.</h2>
             <div className="mt-6 max-w-[64ch] space-y-5 text-muted sm:text-lg sm:leading-8">
               <p>I grew up in Ghaziabad, wrote my first Java in 2018, and somehow ended up building backend systems in Bengaluru. In between came training, an internship, and enough interviews to know that “we’ll get back to you” is an asynchronous call with no callback.</p>
-              <p>I’ve been in production since 2021, at Cognizant, then Brillio, where I led a cloud migration, and now JPMorganChase. My favourite kind of work is owning something from the first diagram to the day it runs without me. I’ve done that twice so far as the only developer.</p>
-              <p>Lately I build AI agents that take repetitive work off developers. After hours I make videos about the tech behind everyday things, because explaining a system simply is the best test of whether I understand it.</p>
+              <p>I’ve been in production since 2021, at Cognizant, then Brillio, where I led a cloud migration, and now JPMorganChase. My favourite kind of work is owning something from the first diagram to the day it runs without me. What I build at work stays at work, so the code you can open here is personal.</p>
+              <p>Lately I’m deep into AI agents, mostly because I’d like a computer to do the boring parts. After hours I make videos about the tech behind everyday things, because explaining a system simply is the best test of whether I understand it.</p>
             </div>
           </div>
           <Image src="/dishant.jpg" alt="Dishant Kushwaha at a hilltop viewpoint at sunset" width={640} height={640} sizes="(min-width: 1024px) 330px, 260px" className="w-64 rounded-xl lg:mt-2 lg:w-full" />

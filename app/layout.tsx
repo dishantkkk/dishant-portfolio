@@ -11,7 +11,7 @@ const gelasio = localFont({ src: "./fonts/gelasio-latin-700-normal.woff2", varia
 const mono = localFont({ src: "./fonts/jetbrains-mono-latin-wght-normal.woff2", variable: "--font-mono", weight: "100 800", display: "swap", preload: false });
 
 const title = `${site.shortName}, Backend Engineer in Bengaluru`;
-const description = "Software Engineer II at JPMorganChase building Java, Spring Boot, Kafka and Kubernetes systems. Case studies, an interactive system design playground and videos on the tech behind everyday apps.";
+const description = "Backend engineer in Bengaluru working with Java, Spring Boot, Kafka and Kubernetes. Personal projects, an interactive system design playground and videos on the tech behind everyday apps.";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s | ${site.shortName}` },

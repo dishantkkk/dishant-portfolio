@@ -15,7 +15,7 @@ export default function Resume() {
       <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-3"><Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-muted hover:text-accent"><Back /> Back to the fun version</Link><a href={site.resumePdf} download className="btn btn-p"><Download /> Download PDF</a></div>
       <header><h1 className="text-3xl font-extrabold tracking-tight">{site.name}</h1><p className="mt-1 text-muted">Backend Engineer, {site.location}</p><p className="mt-1 text-muted">{site.email} | linkedin.com/in/dishantkkk | github.com/dishantkkk | {site.url.replace("https://", "")}</p></header>
       <H>Summary</H>
-      <p>Backend engineer with {yearsSince(site.inProductionSince)}+ years of experience designing, building and running Java and Spring Boot microservices, REST APIs and event-driven systems on AWS and Azure. Delivered two internal products end to end as the sole developer, and led the migration of Kafka-based applications to Azure Kubernetes Service.</p>
+      <p>Backend engineer with {yearsSince(site.inProductionSince)}+ years of experience designing, building and running Java and Spring Boot microservices, REST APIs and event-driven systems on AWS and Azure. Comfortable owning a service from design to production support. Led the migration of Kafka-based applications to Azure Kubernetes Service.</p>
       <H>Skills</H>
       <ul className="space-y-0.5">{skills.map((g) => <li key={g.group}><b>{g.group}:</b> {g.items.map((s) => s.name).join(", ")}</li>)}</ul>
       <H>Experience</H>

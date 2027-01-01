@@ -69,7 +69,7 @@ export const projects: Project[] = [
     stack: ["Java 21", "Spring Boot 3.5", "Kafka", "Avro", "Redis", "ShedLock", "MySQL", "React", "Jenkins", "Kubernetes"],
     repos: [gh("Backend source", "task-management-backend"), gh("UI source", "task-management-ui")],
     study: {
-      status: "Working, and runs locally on Minikube. There is no public demo.",
+      status: "A personal project. Working, and runs locally on Minikube. There is no public demo.",
       problem: "Closing overdue tasks on a timer is easy with one instance. Run two and both wake up at the same moment, find the same overdue task and both try to close it.",
       solution: "Every instance runs the schedule, but each task has its own lock in Redis. Whoever gets the lock closes the task. Everyone else logs that they were beaten to it and moves on.",
       layers: [

@@ -20,6 +20,7 @@ export default function Footer() {
           <p className="hidden lg:block">Ctrl or ⌘ + K opens the terminal</p>
           <FooterBug />
         </div>
+        <p className="mt-3 max-w-xl text-sm text-muted">This is a personal site. The opinions are mine, not my employer’s. The duck’s opinions are his own.</p>
       </div>
     </footer>
   );
