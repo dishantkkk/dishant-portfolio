@@ -186,13 +186,13 @@ export const projects: Project[] = [
     slug: "exam-portal", title: "Online Exam Portal", year: "2022",
     summary: "An online exam portal built with Spring Boot and Angular.",
     highlights: ["Angular front end for exam takers and admins.", "Spring Boot API for exams, questions and results."],
-    stack: ["Java", "Spring Boot", "Angular"], repos: [gh("Source", "exam-portal-SpringBoot-Angular")],
+    stack: ["Java", "Spring Boot", "Angular"], repos: [gh("Backend source", "exam-portal-SpringBoot-Angular")], note: "Only the backend is on GitHub.",
   },
   {
     slug: "ecommerce-angular", title: "E-commerce with Angular", year: "2022",
     summary: "A shopping application with an Angular storefront and a Spring Boot backend.",
     highlights: ["Product browsing and cart flow in Angular.", "Backend API in Spring Boot."],
-    stack: ["Java", "Spring Boot", "Angular"], repos: [gh("Source", "ecommerce-SpringBoot-Angular")],
+    stack: ["Java", "Spring Boot", "Angular"], repos: [gh("Backend source", "ecommerce-SpringBoot-Angular")], note: "Only the backend is on GitHub.",
   },
   {
     slug: "angular-spring-apps", title: "Angular and Spring Boot App Set", year: "2022",
@@ -217,12 +217,12 @@ export const projects: Project[] = [
     slug: "smart-healthcare", title: "Smart Healthcare", year: "2019",
     summary: "A hospital management system with a symptom checker and a consultant feature, by a team of four.",
     highlights: ["MVC with Servlets, JSP views and core Java models.", "MySQL storage for hospital data.", "Symptom checker and consultant features."],
-    stack: ["Java", "Servlets", "JSP", "MySQL"], repos: [gh("Source", "HCS")],
+    stack: ["Java", "Servlets", "JSP", "MySQL"], repos: [], note: "A 2019 college project. The code is kept private.",
   },
 ];
 
 export const featured = projects.filter((p) => p.study);
 export const archive = projects.filter((p) => !p.study);
 
-export const moreRepos = ["CMS", "Timetable-Generator", "Django_Attendance", "Online_Quiz", "NewsReaderApp", "BrainTrainer", "connect3", "TextUtils-React", "NewsMonkey-React", "reduxapp", "student-crud", "DataStructures"]
+export const moreRepos = ["Timetable-Generator", "Online_Quiz", "NewsReaderApp", "BrainTrainer", "connect3", "TextUtils-React", "NewsMonkey-React", "reduxapp", "student-crud", "DataStructures"]
   .map((name) => ({ name, url: `https://github.com/dishantkkk/${name}` }));
